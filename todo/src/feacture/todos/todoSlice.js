@@ -1,13 +1,13 @@
-import {createslice, nanoid }from '@reduxjs/toolkit/createSlice';
+import {createSlice, nanoid } from '@reduxjs/toolkit';
 
 const initialState = {
-    todos: [{id:1,text :'nah i win'}]
+    todos: [{id:1,text :''}]
 }
-export const todoSlice = createslice({
+export const todoSlice = createSlice({
     name:'todos',
     initialState,  
-    reducers :{
-      addtodo :(state , action )=>{
+    reducers:{
+      addTodo :(state , action )=>{
         const newtodo ={
         id:nanoid(),
         text:action.payload
@@ -27,5 +27,5 @@ export const todoSlice = createslice({
 
     } 
 })
-export const {addtodo ,removetodo , update }=todoSlice.actions
+export const {addTodo ,removetodo , update }=todoSlice.actions
 export default todoSlice.reducer
